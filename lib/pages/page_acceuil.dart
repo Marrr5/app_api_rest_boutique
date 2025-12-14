@@ -41,6 +41,8 @@ class _PageAccueilState extends State<PageAccueil> {
         foregroundColor: Theme.of(context).appBarTheme.foregroundColor, //va récupérer la couleur définie dans le thème
       ),
       body: SafeArea( 
+        bottom: true, //éviter le bas de l'ecran comme zone de scroll
+        top: true, //éviter le haut de l'ecran comme zone de scroll
         child: Center(
         child: Container(
           margin: EdgeInsets.all( 10.0 ),

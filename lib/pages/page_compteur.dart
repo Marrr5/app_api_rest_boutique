@@ -26,10 +26,11 @@ class _PageCompteurState extends State<PageCompteur> {
 
       body: Center(
         child: SafeArea(
-          bottom: true , //éviter les zones 
+          top: true , //éviter le haut de l'ecran comme zone de scroll
           child: Container(
-            margin: EdgeInsets.all( 10.0 ),
-            width: MediaQuery.of(context).size.width,
+            margin: EdgeInsets.all( 10.0 ), //marges autour du conteneur
+            padding: EdgeInsets.all( 10.0 ), //marges à l'interieur du conteneur
+            width: MediaQuery.of(context).size.width, //largeur de l'ecran
             decoration: BoxDecoration(
               border: Border.all(
                 color: Theme.of(context).colorScheme.primary,
@@ -39,8 +40,8 @@ class _PageCompteurState extends State<PageCompteur> {
             ),
 
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.max, //si la colonne est scrollable on risque une taille infinie
+              mainAxisAlignment: MainAxisAlignment.center, //alignement vertical centrée ; vertical car il s'agit ici d'une colonne
+              mainAxisSize: MainAxisSize.max, //taille maximale possible ;si la colonne est scrollable on risque une taille infinie
               children: [
                 Text(
                   'Valeur : ',
@@ -65,12 +66,12 @@ class _PageCompteurState extends State<PageCompteur> {
           //print("Vous avez cliquer sur le boutton");
           //_compteur++; //incrémentation du compteur mais l'affichage ne se met pas à jour car StatelessWidget
           setState((){
-            _compteur++;
+            _compteur++; //incrémente la valeur du compteur
           });
-          print("La valeur du compteur est : $_compteur");
+          print("La valeur du compteur est : $_compteur"); //affiche à la console la valeur du compteur
         },
-        child: Icon( Icons.add, color: Theme.of(context).colorScheme.tertiary,),
-        backgroundColor: Theme.of(context).colorScheme.secondary,
+        child: Icon(Icons.add, color: Theme.of(context).colorScheme.tertiary,), //icone du bouton
+        backgroundColor: Theme.of(context).colorScheme.secondary, //couleur du bouton
       ),
 
     );
