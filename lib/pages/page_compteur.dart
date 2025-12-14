@@ -1,0 +1,78 @@
+import 'package:app_api_rest_boutique/pages/components/end_drawer_perso.dart';
+import 'package:flutter/material.dart';
+
+class PageCompteur extends StatefulWidget {
+  const PageCompteur({super.key});
+
+  @override
+  State<PageCompteur> createState() => _PageCompteurState();
+}
+
+class _PageCompteurState extends State<PageCompteur> {
+    int _compteur = 0; //devient une variable d'état
+
+  @override
+  Widget build(BuildContext context) {
+    
+    return Scaffold(
+
+      drawer: EndDrawerPerso(), 
+
+      appBar: AppBar(
+        title: const Text('Page Compteur'),
+        backgroundColor: Theme.of(context).appBarTheme.backgroundColor, //va récupérer la couleur définie dans le thème
+        foregroundColor: Theme.of(context).appBarTheme.foregroundColor, //va récupérer la couleur définie dans le thème
+      ),
+
+      body: Center(
+        child: SafeArea(
+          bottom: true , //éviter les zones 
+          child: Container(
+            margin: EdgeInsets.all( 10.0 ),
+            width: MediaQuery.of(context).size.width,
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: Theme.of(context).colorScheme.primary,
+                width: 3.0,
+              ),
+              borderRadius: BorderRadius.all(Radius.circular(10.0)),
+            ),
+
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.max, //si la colonne est scrollable on risque une taille infinie
+              children: [
+                Text(
+                  'Valeur : ',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                Text(
+                  '$_compteur',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                Text(
+                  'Cliquez sur le bouton en bas pour incrémenter la valeur du compteur',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      floatingActionButton: FloatingActionButton( //bouton pour incrémenter le compteur
+        onPressed: () {
+          // Logique pour incrémenter le compteur
+          //print("Vous avez cliquer sur le boutton");
+          //_compteur++; //incrémentation du compteur mais l'affichage ne se met pas à jour car StatelessWidget
+          setState((){
+            _compteur++;
+          });
+          print("La valeur du compteur est : $_compteur");
+        },
+        child: Icon( Icons.add, color: Theme.of(context).colorScheme.tertiary,),
+        backgroundColor: Theme.of(context).colorScheme.secondary,
+      ),
+
+    );
+  }
+}
